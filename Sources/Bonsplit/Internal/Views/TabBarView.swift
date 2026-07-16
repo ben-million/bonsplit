@@ -102,7 +102,7 @@ struct TabBarView: View {
             tab: tab,
             isSelected: pane.selectedTabId == tab.id,
             onSelect: {
-                withAnimation(.easeInOut(duration: TabBarMetrics.selectionDuration)) {
+                withTransaction(Transaction(animation: nil)) {
                     pane.selectTab(tab.id)
                     controller.focusPane(pane.id)
                 }
